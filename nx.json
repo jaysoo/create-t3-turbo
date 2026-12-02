@@ -87,5 +87,7 @@
     "ui-add": {
       "cache": false
     }
-  }
+  },
+  "nxCloudId": "6b10780c5e9202c81c8846c5",
+  "nxCloudUrl": "https://staging.nx.app"
 }
