@@ -1,0 +1,91 @@
+{
+  "$schema": "./node_modules/nx/schemas/nx-schema.json",
+  "namedInputs": {
+    "sharedGlobals": [
+      {
+        "env": "POSTGRES_URL"
+      },
+      {
+        "env": "AUTH_DISCORD_ID"
+      },
+      {
+        "env": "AUTH_DISCORD_SECRET"
+      },
+      {
+        "env": "AUTH_REDIRECT_PROXY_URL"
+      },
+      {
+        "env": "AUTH_SECRET"
+      },
+      {
+        "env": "PORT"
+      }
+    ],
+    "default": [
+      "{projectRoot}/**/*",
+      "sharedGlobals"
+    ]
+  },
+  "targetDefaults": {
+    "topo": {
+      "dependsOn": [
+        "^topo"
+      ],
+      "cache": true
+    },
+    "build": {
+      "dependsOn": [
+        "^build"
+      ],
+      "outputs": [
+        "{projectRoot}/.cache/tsbuildinfo.json",
+        "{projectRoot}/dist/**"
+      ],
+      "cache": true
+    },
+    "dev": {
+      "dependsOn": [
+        "^dev"
+      ],
+      "cache": false
+    },
+    "format": {
+      "outputs": [
+        "{projectRoot}/.cache/.prettiercache"
+      ],
+      "cache": true
+    },
+    "lint": {
+      "dependsOn": [
+        "^topo",
+        "^build"
+      ],
+      "outputs": [
+        "{projectRoot}/.cache/.eslintcache"
+      ],
+      "cache": true
+    },
+    "typecheck": {
+      "dependsOn": [
+        "^topo",
+        "^build"
+      ],
+      "outputs": [
+        "{projectRoot}/.cache/tsbuildinfo.json"
+      ],
+      "cache": true
+    },
+    "clean": {
+      "cache": false
+    },
+    "push": {
+      "cache": false
+    },
+    "studio": {
+      "cache": false
+    },
+    "ui-add": {
+      "cache": false
+    }
+  }
+}
